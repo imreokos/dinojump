@@ -1,0 +1,12 @@
+Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
+"/Users/admin/Desktop/DoodleJump 2/Content/Audio/bar-increase-cartoon-funny-jump-384919.wav","/Users/admin/Desktop/DoodleJump 2/Content/bin/DesktopGL/Audio/bar-increase-cartoon-funny-jump-384919.xnb","SoundEffectProcessor","SoundEffectContent",106062,106089,0,188096
+"/Users/admin/Desktop/DoodleJump 2/Content/Audio/breakingplat2.wav","/Users/admin/Desktop/DoodleJump 2/Content/bin/DesktopGL/Audio/breakingplat2.xnb","SoundEffectProcessor","SoundEffectContent",110670,110697,0,077614
+"/Users/admin/Desktop/DoodleJump 2/Content/Audio/gamemusicmix.mp3","/Users/admin/Desktop/DoodleJump 2/Content/bin/DesktopGL/Audio/gamemusicmix.xnb","SongProcessor","SongContent",5583653,130,1,485248
+"/Users/admin/Desktop/DoodleJump 2/Content/Audio/quack.wav","/Users/admin/Desktop/DoodleJump 2/Content/bin/DesktopGL/Audio/quack.xnb","SoundEffectProcessor","SoundEffectContent",76110,76137,0,065944
+"/Users/admin/Desktop/DoodleJump 2/Content/Audio/startsong.mp3","/Users/admin/Desktop/DoodleJump 2/Content/bin/DesktopGL/Audio/startsong.xnb","SongProcessor","SongContent",1277283,127,0,339226
+"/Users/admin/Desktop/DoodleJump 2/Content/Fonts/Arial.spritefont","/Users/admin/Desktop/DoodleJump 2/Content/bin/DesktopGL/Fonts/Arial.xnb","FontDescriptionProcessor","SpriteFontContent",2232,21999,0,073048
+"/Users/admin/Desktop/DoodleJump 2/Content/Fonts/Title.spritefont","/Users/admin/Desktop/DoodleJump 2/Content/bin/DesktopGL/Fonts/Title.xnb","FontDescriptionProcessor","SpriteFontContent",2068,136217,0,012641
+"/Users/admin/Desktop/DoodleJump 2/Content/Graphics/background.png","/Users/admin/Desktop/DoodleJump 2/Content/bin/DesktopGL/Graphics/background.xnb","TextureProcessor","Texture2DContent",307246,1600085,0,043971
+"/Users/admin/Desktop/DoodleJump 2/Content/Graphics/enemies.png","/Users/admin/Desktop/DoodleJump 2/Content/bin/DesktopGL/Graphics/enemies.xnb","TextureProcessor","Texture2DContent",17823,76885,0,002557
+"/Users/admin/Desktop/DoodleJump 2/Content/Graphics/platform.png","/Users/admin/Desktop/DoodleJump 2/Content/bin/DesktopGL/Graphics/platform.xnb","TextureProcessor","Texture2DContent",6140,19285,0,001513
+"/Users/admin/Desktop/DoodleJump 2/Content/Graphics/sprites.png","/Users/admin/Desktop/DoodleJump 2/Content/bin/DesktopGL/Graphics/sprites.xnb","TextureProcessor","Texture2DContent",11803,57685,0,001671

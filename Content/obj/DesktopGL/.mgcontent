@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SourceFileCollection xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Profile>Reach</Profile>
+  <Platform>DesktopGL</Platform>
+  <Config />
+  <SourceFiles>
+    <File>/Users/admin/Desktop/DoodleJump 2/Content/Audio/bar-increase-cartoon-funny-jump-384919.wav</File>
+    <File>/Users/admin/Desktop/DoodleJump 2/Content/Audio/breakingplat2.wav</File>
+    <File>/Users/admin/Desktop/DoodleJump 2/Content/Audio/gamemusicmix.mp3</File>
+    <File>/Users/admin/Desktop/DoodleJump 2/Content/Audio/quack.wav</File>
+    <File>/Users/admin/Desktop/DoodleJump 2/Content/Audio/startsong.mp3</File>
+    <File>/Users/admin/Desktop/DoodleJump 2/Content/Fonts/Arial.spritefont</File>
+    <File>/Users/admin/Desktop/DoodleJump 2/Content/Fonts/Title.spritefont</File>
+    <File>/Users/admin/Desktop/DoodleJump 2/Content/Graphics/background.png</File>
+    <File>/Users/admin/Desktop/DoodleJump 2/Content/Graphics/enemies.png</File>
+    <File>/Users/admin/Desktop/DoodleJump 2/Content/Graphics/platform.png</File>
+    <File>/Users/admin/Desktop/DoodleJump 2/Content/Graphics/sprites.png</File>
+  </SourceFiles>
+  <DestFiles>
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+  </DestFiles>
+</SourceFileCollection>
