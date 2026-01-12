@@ -47,7 +47,7 @@ namespace DoodleJump.Content.DinoJumpClasses
             GameSettings.ActiveScreen = GameSettings.StartScreen;
             GameSettings.ActiveScreen.Initialize();
 
-            GameSettings.StartGameOverSong = Content.Load<Song>("Audio/startsong");
+            GameSettings.StartGameOverSong = Content.Load<Song>("Audio/likeadino");
             GameSettings.PlaySong = Content.Load<Song>("Audio/gamemusicmix");
             
             GameSettings.CurrentSong = GameSettings.StartGameOverSong;

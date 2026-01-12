@@ -13,17 +13,29 @@
 
 #---------------------------------- Content ---------------------------------#
 
-#begin Audio/bar-increase-cartoon-funny-jump-384919.wav
-/importer:WavImporter
-/processor:SoundEffectProcessor
-/processorParam:Quality=Best
-/build:Audio/bar-increase-cartoon-funny-jump-384919.wav
-
 #begin Audio/breakingplat2.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor
 /processorParam:Quality=Best
 /build:Audio/breakingplat2.wav
+
+#begin Audio/DinoDie.mp3
+/importer:Mp3Importer
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:Audio/DinoDie.mp3
+
+#begin Audio/DinoJump.mp3
+/importer:Mp3Importer
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:Audio/DinoJump.mp3
+
+#begin Audio/DinoShoot.mp3
+/importer:Mp3Importer
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:Audio/DinoShoot.mp3
 
 #begin Audio/gamemusicmix.mp3
 /importer:Mp3Importer
@@ -31,17 +43,11 @@
 /processorParam:Quality=Medium
 /build:Audio/gamemusicmix.mp3
 
-#begin Audio/quack.wav
-/importer:WavImporter
-/processor:SoundEffectProcessor
-/processorParam:Quality=Best
-/build:Audio/quack.wav
-
-#begin Audio/startsong.mp3
+#begin Audio/likeadino.mp3
 /importer:Mp3Importer
 /processor:SongProcessor
 /processorParam:Quality=Best
-/build:Audio/startsong.mp3
+/build:Audio/likeadino.mp3
 
 #begin Fonts/Arial.spritefont
 /importer:FontDescriptionImporter

@@ -6,11 +6,6 @@ namespace DoodleJump.Content.DinoJumpClasses.PD1
     public class SpriteSheet
     {
 
-        //source rectagle get { calc}
-        //uodate rotation += rotationspeed
-
-        //constructor
-
         public Texture2D Texture2D { get; private set; }
         public int Row { get; private set; }
         public int Column { get; private set; }

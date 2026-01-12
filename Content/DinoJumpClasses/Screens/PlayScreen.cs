@@ -17,7 +17,7 @@ namespace DoodleJump.Content.DinoJumpClasses.Screens
     internal class PlayScreen : ScreenBase
     {
         public HUD _hud { get; set; }
-        public Avatar _avatar { get; set; }
+        public Player _player { get; set; }
         public List<PlatformBase> _platforms { get; set; } = [];
         public List<EnemyBase> _enemies { get; set; } = [];
         public List<Bullets> _bullets { get; set; } = [];
@@ -27,7 +27,7 @@ namespace DoodleJump.Content.DinoJumpClasses.Screens
 
         public override void Initialize()
         {
-            _avatar = new Avatar();
+            _player = new Player();
             _hud = new HUD(); 
             
             AddPlatforms();
@@ -36,31 +36,31 @@ namespace DoodleJump.Content.DinoJumpClasses.Screens
 
         public override void LoadContent(ContentManager content)
         {
-            GameSettings.AvatarBulletsTexture = content.Load<Texture2D>("Graphics/sprites");
+            GameSettings.PlayerBulletsTexture = content.Load<Texture2D>("Graphics/sprites");
             GameSettings.PlatformTexture = content.Load<Texture2D>("Graphics/platform");
             GameSettings.EnemiesTexture = content.Load<Texture2D>("Graphics/Enemies");
             GameSettings.PlayScreenBackground = content.Load<Texture2D>("Graphics/background");
-            GameSettings.JumpSoundEffect = content.Load<SoundEffect>("Audio/bar-increase-cartoon-funny-jump-384919");
+            GameSettings.JumpSoundEffect = content.Load<SoundEffect>("Audio/DinoJump");
             GameSettings.BreakingPlatformSoundEffect = content.Load<SoundEffect>("Audio/breakingplat2");
-            GameSettings.Quack = content.Load<SoundEffect>("Audio/quack");
-            
+            GameSettings.Dino = content.Load<SoundEffect>("Audio/DinoShoot");
+            GameSettings.CrashSoundEffect = content.Load<SoundEffect>("Audio/DinoDie");
         }
         
         public override void Update(GameTime gameTime)
         {
             GameSettings.time += (float)gameTime.ElapsedGameTime.TotalSeconds;
-           _avatar.Update(gameTime);
+           _player.Update(gameTime);
             UpdateEnemies(gameTime);
             UpdateBullets(gameTime);
 
-            MoveAvatar();
+            MovePlayer();
             AddPlatforms();
             AddEnemy();
 
             CheckUserInput();
 
-            PlatformAvatarCollision();
-            EnemyAvatarCollision();
+            PlatformPlayerCollision();
+            EnemyPlayerCollision();
             EnemyBulletCollision();
 
             MoveEverything();
@@ -84,7 +84,7 @@ namespace DoodleJump.Content.DinoJumpClasses.Screens
                 bullet.Draw(spriteBatch);
             }
 
-            _avatar.Draw(spriteBatch);
+            _player.Draw(spriteBatch);
             foreach (EnemyBase enemy in _enemies)
             {
                 enemy.Draw(spriteBatch);
@@ -115,7 +115,7 @@ namespace DoodleJump.Content.DinoJumpClasses.Screens
             if (_platforms.Count == 0)
             {
                 RegularPlatform platform = new RegularPlatform();
-                platform.TopLeftPosition = new Vector2(GameSettings.WINDOWWIDTH / 2, GameSettings.WINDOWHEIGHT - 150);
+                platform.TopLeftPosition = new Vector2(GameSettings.WINDOWWIDTH / 2, GameSettings.WINDOWHEIGHT - 100);
                 _platforms.Add(platform);
             }
             
@@ -144,7 +144,7 @@ namespace DoodleJump.Content.DinoJumpClasses.Screens
                 platform.TopLeftPosition = new Vector2(platform.TopLeftPosition.X, y);
                 _platforms.Add(platform);
             }
-            else //if (whichPlatform <= 10)
+            else 
             {
                 BouncyPlatform platform = new BouncyPlatform();
                 platform.TopLeftPosition = new Vector2(platform.TopLeftPosition.X, y);
@@ -174,11 +174,11 @@ namespace DoodleJump.Content.DinoJumpClasses.Screens
             for (int i = 0; i < maxAttemps; i++)
             {
                 EnemyBase enemy;
-                if (number < 0) // 5
+                if (number < 5) // 5
                 {
                     enemy = new StaticEnemy();
                 }
-                else if (number < 0) // 8
+                else if (number < 8) // 8
                 {
                     enemy = new BouncyEnemy();
                 }
@@ -208,39 +208,34 @@ namespace DoodleJump.Content.DinoJumpClasses.Screens
         #region check user input
         private void CheckUserInput()
         {
-            if (_avatar.IsActive)
+            if (_player.IsActive)
             {
                 if (UserInput.IsKeyRelease(Keys.Space))
                 {
                     ShootBullets();
                 }
-                //if (UserInput.IsKeyRelease(Keys.L))
-                //{
-                //    GameSettings.ActiveScreen = GameSettings.StartScreen;
-                //    GameSettings.ActiveScreen.Initialize();
-                //}
             }
         }
         #endregion
         #region shooting bullets
         private void ShootBullets()
         {
-            GameSettings.Quack.Play(volume: GameSettings.QuackVolume, 0f, 0f);
+            GameSettings.Dino.Play(volume: GameSettings.DinoVolume, 0f, 0f);
             for (int i = _enemies.Count-1; i >= 0; i--) 
             {
                 if (_enemies[i].TopLeftPosition.Y > 0)
                 {
                     
-                    Vector2 startPosition = new Vector2(_avatar.CenterPosition.X, _avatar.CenterPosition.Y);
+                    Vector2 startPosition = new Vector2(_player.CenterPosition.X, _player.CenterPosition.Y);
                     Bullets bullet = new Bullets(startPosition);
 
-                    if (GameSettings.HardModeOn == false)
+                    if (GameSettings.AimAssistOn == true)
                     {
-                        Vector2 direction = new Vector2(_enemies[i].CenterPosition.X - _avatar.CenterPosition.X, _enemies[i].CenterPosition.Y - _avatar.CenterPosition.Y);
+                        Vector2 direction = new Vector2(_enemies[i].CenterPosition.X - _player.CenterPosition.X, _enemies[i].CenterPosition.Y - _player.CenterPosition.Y);
                         direction.Normalize(); direction *= -GameSettings.BulletSpeed;
                         bullet.Velocity = direction;
                     }
-                    if (GameSettings.HardModeOn == true)
+                    if (GameSettings.AimAssistOn == false)
                     {
                         bullet.Velocity = new Vector2(0, GameSettings.BulletSpeed);
                     }
@@ -250,7 +245,7 @@ namespace DoodleJump.Content.DinoJumpClasses.Screens
             }
             if (_enemies.Count ==  0 || _enemies == null)
             {
-                Vector2 startPosition = new Vector2(_avatar.CenterPosition.X, _avatar.CenterPosition.Y);
+                Vector2 startPosition = new Vector2(_player.CenterPosition.X, _player.CenterPosition.Y);
                 Bullets bullet = new Bullets(startPosition);
                 bullet.Velocity = new Vector2(0,GameSettings.BulletSpeed);
                 _bullets.Add(bullet);
@@ -260,13 +255,14 @@ namespace DoodleJump.Content.DinoJumpClasses.Screens
         #region removing incatives
         private void RemoveInactives()
         {
-            for (int i= _platforms.Count-1; i>=0; i--)
+            for (int i = _platforms.Count - 1; i >= 0; i--)
             {
-                if (_platforms[i].TopLeftPosition.Y >= GameSettings.WINDOWHEIGHT)
+                if (!_platforms[i].IsActive || _platforms[i].TopLeftPosition.Y >= GameSettings.WINDOWHEIGHT)
                 {
                     _platforms.RemoveAt(i);
                 }
             }
+        
             for (int i = _enemies.Count - 1; i >= 0; i--)
             {
                 if (_enemies[i].TopLeftPosition.Y >= GameSettings.WINDOWHEIGHT)
@@ -282,67 +278,67 @@ namespace DoodleJump.Content.DinoJumpClasses.Screens
                 }
             }
 
-            if (_avatar.TopLeftPosition.Y >= GameSettings.WINDOWHEIGHT)
+            if (_player.TopLeftPosition.Y >= GameSettings.WINDOWHEIGHT)
             {
                 GameOver();
             }
         }
         #endregion
 
-        #region platform avatar collision
-        private void PlatformAvatarCollision()
+        #region platform player collision
+        private void PlatformPlayerCollision()
         {
-            if (_avatar.MovingUp == false)
+            if (_player.MovingUp == false)
             {
-                int avatarBottomY = (int)(_avatar.TopLeftPosition.Y + _avatar.Size.Y);
+                int playerBottomY = (int)(_player.TopLeftPosition.Y + _player.Size.Y);
                 
                 for (int i = _platforms.Count - 1; i >= 0; i--)
                 {
                     int platformTopY = (int)_platforms[i].TopLeftPosition.Y;
-                    if (_avatar.IsCollidingWith(_platforms[i]) && avatarBottomY-5  <= platformTopY + 5)
-                        if (GameSettings.AvatarRightLeg > _platforms[i].TopLeftPosition.X || GameSettings.AvatarLeftLeg < _platforms[i].TopLeftPosition.X + _platforms[i].Size.X)
+                    if (_player.IsCollidingWith(_platforms[i]) && playerBottomY-5  <= platformTopY + 5)
+                        if (GameSettings.PlayerRightLeg > _platforms[i].TopLeftPosition.X || GameSettings.PlayerLeftLeg < _platforms[i].TopLeftPosition.X + _platforms[i].Size.X)
                         {
                             if (_platforms[i] is RegularPlatform)
                             {
                                 GameSettings.JumpSoundEffect.Play(volume: GameSettings.JumpSoundVolume, 0f, 0f);
-                                _avatar.MovingUp = true;
-                                _avatar.Velocity = new Vector2(_avatar.Velocity.X, GameSettings.RegularJump);
+                                _player.MovingUp = true;
+                                _player.Velocity = new Vector2(_player.Velocity.X, GameSettings.RegularJump);
                             }
                             else if (_platforms[i] is BreakblePlatform)
                             {
                                 GameSettings.BreakingPlatformSoundEffect.Play(volume: GameSettings.BrakingPlatformVolume, 0f, 0f);
-                                _avatar.MovingUp = true;
-                                _platforms[i].IsActive = false;
+                                _player.MovingUp = true;
+                                _player.Velocity = new Vector2(_player.Velocity.X, GameSettings.BreakableJump);
                                 _platforms.RemoveAt(i);
-                                _avatar.Velocity = new Vector2(_avatar.Velocity.X, GameSettings.BreakableJump);
+                                break; 
                             }
                             else if (_platforms[i] is BouncyPlatform)
                             {
                                 GameSettings.JumpSoundEffect.Play(volume: GameSettings.JumpSoundVolume, 0f, 0f);
-                                _avatar.MovingUp = true;
-                                _avatar.Velocity = new Vector2(_avatar.Velocity.X, GameSettings.BouncyJump);
+                                _player.MovingUp = true;
+                                _player.Velocity = new Vector2(_player.Velocity.X, GameSettings.BouncyJump);
                             }
                         }
                 }
             }
-            if (_avatar.Velocity.Y >= 0)
+            if (_player.Velocity.Y >= 0)
             {
-                _avatar.MovingUp = false;
+                _player.MovingUp = false;
             }
         }
         #endregion
-        #region enemy and avatar collision
-        private void EnemyAvatarCollision()
+        #region enemy and player collision
+        private void EnemyPlayerCollision()
         {
             
             foreach (EnemyBase enemy in _enemies)
             {
-                if (_avatar.IsCollidingWith(enemy))
+                if (_player.IsCollidingWith(enemy))
                 {
                     
                     if (enemy is BouncyEnemy)
                     {
-                        AvatarJumpsFromBread(enemy);
+                        PlayerJumpsFromMushie(enemy);
                     }
                     else
                     {
@@ -352,14 +348,14 @@ namespace DoodleJump.Content.DinoJumpClasses.Screens
             }
         }
         
-        private void AvatarJumpsFromBread(EnemyBase enemy)
+        private void PlayerJumpsFromMushie(EnemyBase enemy)
         {
             GameSettings.JumpSoundEffect.Play(volume: GameSettings.JumpSoundVolume, 0f, 0f);
-            float avatarBottomY = _avatar.TopLeftPosition.Y + _avatar.Size.Y;
-            if ( _avatar.MovingUp == false && avatarBottomY + 5 >= enemy.TopLeftPosition.Y - 5 )
+            float playerBottomY = _player.TopLeftPosition.Y + _player.Size.Y;
+            if ( _player.MovingUp == false && playerBottomY + 5 >= enemy.TopLeftPosition.Y - 5 )
             {
-                _avatar.MovingUp = true;
-                _avatar.Velocity = new Vector2(_avatar.Velocity.X, GameSettings.BouncyEnemyJumpBoost);
+                _player.MovingUp = true;
+                _player.Velocity = new Vector2(_player.Velocity.X, GameSettings.BouncyEnemyJumpBoost);
             }
             else
             {
@@ -388,30 +384,26 @@ namespace DoodleJump.Content.DinoJumpClasses.Screens
         #region game over
         private void GameOver()
         {
+            GameSettings.CrashSoundEffect.Play(volume: GameSettings.CrashSoundVolume, 0f, 0f);
+            System.Threading.Thread.Sleep(500); // Wait 500ms
+    
             GameSettings.CurrentSong = GameSettings.StartGameOverSong;
             MediaPlayer.Play(GameSettings.CurrentSong);
-            _avatar.IsActive = false;
+            _player.IsActive = false;
             GameSettings.ActiveScreen = GameSettings.GameOverScreen;
             GameSettings.ActiveScreen.Initialize();
         }
         #endregion
-        //private void AnimationJump()
-        //{
-        //    if (_avatar.Visualization is SpriteSheetAnimations sheet)
-        //    {
-        //        sheet.StartOrStopAnimation();
-        //    }
-        //}
         #region scrolling the world
         private void MoveEverything()
         {
             
-            if (_avatar.DestinationRectangle.Bottom <= GameSettings.MaxYAvatarCanReach)
+            if (_player.DestinationRectangle.Bottom <= GameSettings.MaxYPlayerCanReach)
             {
-                float overflow = GameSettings.MaxYAvatarCanReach - _avatar.DestinationRectangle.Bottom;
+                float overflow = GameSettings.MaxYPlayerCanReach - _player.DestinationRectangle.Bottom;
                 GameSettings.CurrentHighScore += (int)overflow/GameSettings.ScoreDivision;
                 overflow = MathF.Min(overflow, GameSettings.MaxScrollSpeed);
-                _avatar.TopLeftPosition = new Vector2(_avatar.TopLeftPosition.X, _avatar.TopLeftPosition.Y + overflow);
+                _player.TopLeftPosition = new Vector2(_player.TopLeftPosition.X, _player.TopLeftPosition.Y + overflow);
                 ScrollWorld(overflow);
             }
         }
@@ -432,16 +424,16 @@ namespace DoodleJump.Content.DinoJumpClasses.Screens
             }
         }
         #endregion
-        #region avatar reapearance on other side of screen
-        private void MoveAvatar()
+        #region player reapearance on other side of screen
+        private void MovePlayer()
         {
-            if (_avatar.CenterPosition.X > GameSettings.WINDOWWIDTH+GameSettings.AvatarSize.X/2)
+            if (_player.CenterPosition.X > GameSettings.WINDOWWIDTH+GameSettings.PlayerSize.X/2)
             {
-                _avatar.TopLeftPosition = new Vector2(0, _avatar.CenterPosition.Y);
+                _player.TopLeftPosition = new Vector2(0, _player.CenterPosition.Y);
             }
-            if (_avatar.CenterPosition.X < -GameSettings.AvatarSize.X/2)
+            if (_player.CenterPosition.X < -GameSettings.PlayerSize.X/2)
             {
-                _avatar.TopLeftPosition = new Vector2(GameSettings.WINDOWWIDTH-GameSettings.AvatarSize.X/2, _avatar.CenterPosition.Y);
+                _player.TopLeftPosition = new Vector2(GameSettings.WINDOWWIDTH-GameSettings.PlayerSize.X/2, _player.CenterPosition.Y);
             }
         }
         #endregion

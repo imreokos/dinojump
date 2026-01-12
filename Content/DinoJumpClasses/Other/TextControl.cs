@@ -26,5 +26,6 @@ namespace DoodleJump.Content.DinoJumpClasses.Other
                 spriteBatch.DrawString(Font, Text, Position.ToVector2() + borders, TextColor);
             }
         }
+        
     }
 }

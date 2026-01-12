@@ -7,7 +7,7 @@ namespace DoodleJump.Content.DinoJumpClasses.Other
     {
         public Bullets(Vector2 startingPosition)
         {
-            Visualization = new SpriteSheet(GameSettings.AvatarBulletsTexture, GameSettings.AvatarBulletsRows, GameSettings.AvatarBulletsColumns,
+            Visualization = new SpriteSheet(GameSettings.PlayerBulletsTexture, GameSettings.PlayerBulletsRows, GameSettings.PlayerBulletsColumns,
                 startingPosition, GameSettings.BulletSize, GameSettings.BulletSpriteIndex, 0);
         }
 

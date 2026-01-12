@@ -17,21 +17,23 @@ namespace DoodleJump.Content.DinoJumpClasses.PD1
         public static float MaxScrollSpeed { get; set; } = 20f;
         public static int CurrentHighScore { get; set; }
         public static int ScoreDivision { get; set; } = 4; // so that the numbers dont go up as fast
-        public static bool HardModeOn { get; set; } = false;
+        public static bool AimAssistOn { get; set; } = true;
         public static Texture2D PlayScreenBackground { get; set; }
 
-        // sound
+        // sound (all sound effects provided by Taliesin Van Acker)
        
         public static SoundEffect JumpSoundEffect { get; set; }
-        public static float JumpSoundVolume { get; set; } = 0.1f;
+        public static float JumpSoundVolume { get; set; } = 0.7f;
         public static SoundEffect BreakingPlatformSoundEffect { get; set; }
-        public static float BrakingPlatformVolume { get; set; } = 0.15f;
-        public static SoundEffect Quack { get; set; }
-        public static float QuackVolume { get; set; } = 1f;
+        public static float BrakingPlatformVolume { get; set; } = 0.25f;
+        public static SoundEffect Dino { get; set; }
+        public static float DinoVolume { get; set; } = 1f;
+        public static SoundEffect CrashSoundEffect { get; set; }
+        public static float CrashSoundVolume { get; set; } = 1f;
         public static Song CurrentSong { get; set; }
         public static Song StartGameOverSong { get; set; }
         public static Song PlaySong { get; set; }
-        public static float SongVolume { get; set; } = 1f;
+        public static float SongVolume { get; set; } = 0.1f;
         
 
         // screens
@@ -48,10 +50,10 @@ namespace DoodleJump.Content.DinoJumpClasses.PD1
         public static string StartGameInstruction { get; set; } = "Press Space to start the game";
         public static string ControlInstruction { get; set; } = "Use A D or ← → to move";
         public static string ShootInstruction { get; set; } = "Press Space to shoot";
-        public static string HardModeText { get; set; } = "Hard Mode: ";
-        public static string HardModeOnText { get; set; } = "On";
-        public static string HardModeOffText { get; set; } = "Off";
-        public static string UseflTip { get; set; } = "TIP: bread is bad for ducks, but it's still bouncy!";
+        public static string AimAssistText { get; set; } = "Aim Assist: ";
+        public static string AimAssistOffText { get; set; } = "Off";
+        public static string AimAssistOnText { get; set; } = "On";
+        public static string UseflTip { get; set; } = "TIP: mushrooms can be poisounus but the cap is buncy!";
         public static int YDistanceAroundTitle { get; set; } = 150;
         public static int YDistanceBetweenText { get; set; } = 20;
 
@@ -60,34 +62,34 @@ namespace DoodleJump.Content.DinoJumpClasses.PD1
         public static string HowToRestartText { get; set; } = "Press R to restart the game";
         public static string CurrentPlayerHighScoreText { get; set; } = "Your high score:";
 
-        // avatar
-        public static Texture2D AvatarBulletsTexture { get; set; }
-        public static int AvatarBulletsRows { get; set; } = 3;
-        public static int AvatarBulletsColumns { get; set; } = 3;
+        // player
+        public static Texture2D PlayerBulletsTexture { get; set; }
+        public static int PlayerBulletsRows { get; set; } = 3;
+        public static int PlayerBulletsColumns { get; set; } = 3;
 
-        public static Point AvatarSize { get; set; } = new Point(50, 50);
-        public static Vector2 AvatarTopLeftPosition { get; set; } = new Vector2(220, 400);
-        public static int AvatarSpriteIndex { get; set; } = 0;
-        public static float AvatarRotationSpeed { get; set; } = 0;
+        public static Point PlayerSize { get; set; } = new Point(50, 50);
+        public static Vector2 PlayerTopLeftPosition { get; set; } = new Vector2(220, 400);
+        public static int PlayerSpriteIndex { get; set; } = 0;
+        public static float PlayerRotationSpeed { get; set; } = 0;
         public static int MinSpriteIndex { get; set; } = 0;
         public static int MaxSpriteIndex { get; set; } = 1;
-        public static int IdleSpriteIndex { get; set; } = 2;
-        public static int AnimationDelay { get; set; } = 10;
+        public static int IdleSpriteIndex { get; set; } = 0;
+        public static int AnimationDelay { get; set; } = 30;
         public static bool AnimationStopped { get; set; } = false;
         public static int CurrentAnimationDelay { get; set; } = 0;
-        public static Vector2 AvatarSideSpeed { get; set; } = new Vector2(3, 0);
+        public static Vector2 PlayerSideSpeed { get; set; } = new Vector2(3, 0);
 
-        public static int AvatarLeftLeg { get; set; } = (int)(AvatarTopLeftPosition.X + AvatarSize.X / 2 / 2);
-        public static int AvatarRightLeg { get; set; } = (int)(AvatarTopLeftPosition.X + AvatarSize.X - AvatarSize.X / 2 / 2);
+        public static int PlayerLeftLeg { get; set; } = (int)(PlayerTopLeftPosition.X + PlayerSize.X / 2 / 2);
+        public static int PlayerRightLeg { get; set; } = (int)(PlayerTopLeftPosition.X + PlayerSize.X - PlayerSize.X / 2 / 2);
 
-        public static int MaxYAvatarCanReach { get; set; } = 400;
+        public static int MaxYPlayerCanReach { get; set; } = 400;
 
         // platforms
         public static int SpaceBetweenPlatforms { get; set; } = 50;
 
         public static Texture2D PlatformTexture { get; set; }
 
-        public static Point PlatformSize { get; set; } = new Point(80, 20);
+        public static Point PlatformSize { get; set; } = new Point(100, 30);
         public static int PlatformRows { get; set; } = 3;
         public static int PlatformColumns { get; set; } = 1;
 
@@ -100,16 +102,16 @@ namespace DoodleJump.Content.DinoJumpClasses.PD1
         public static int MinPlatformEnemyXPosition { get; set; } = PlatformEnemyOffsetFromSide;
         public static int MaxPlatformXPosition { get; set; } = WINDOWWIDTH - PlatformSize.X - PlatformEnemyOffsetFromSide;
 
-        // how high the avatar jumps from that platform
+        // how high the player jumps from that platform
         public static int RegularJump { get; set; } = -9;
-        public static float BreakableJump { get; set; } = -0f;
-        public static int BouncyJump { get; set; } = -14;
+        public static float BreakableJump { get; set; } = -6f;
+        public static int BouncyJump { get; set; } = -16;
 
         // enemies
         public static Texture2D EnemiesTexture { get; set; }
         public static int EnemiesRows { get; set; } = 3;
         public static int EnemiesColumns { get; set; } = 1;
-        public static Point EnemySize { get; set; } = new Point(120, 120);
+        public static Point EnemySize { get; set; } = new Point(100, 100);
 
         public const int StaticEnemySpriteIndex = 0;
         public const int BouncyEnemySpriteIndex = 1;
@@ -127,7 +129,7 @@ namespace DoodleJump.Content.DinoJumpClasses.PD1
 
         // bullets
         public static int BulletSpriteIndex { get; set; } = 6;
-        public static Point BulletSize { get; set; } = new Point(15, 15);
+        public static Point BulletSize { get; set; } = new Point(40, 40);
         public static int BulletSpeed { get; set; } = -14;
 
         // hud
@@ -149,8 +151,5 @@ namespace DoodleJump.Content.DinoJumpClasses.PD1
         public static int XDate { get; set; } = 360;
         public const int MAXNAMECHARACTERS = 11;
         public static bool HadKeyboardFocus { get; set; } = false;
-
-        
-
     }
 }
